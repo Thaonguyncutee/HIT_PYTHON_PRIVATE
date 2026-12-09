@@ -35,13 +35,13 @@ if __name__ == "__main__":
     sq = Square(3)
     ci = Circle(2)
 
-    print("Square(3).size =", sq.size)                  # 3
-    print("Square(3).area() =", sq.area())              # 9
-    print(f"Circle(2).area() = {ci.area():.2f}")        # 12.57 (chỉ làm tròn lúc in)
+    print("Square(3).size =", sq.size)                 
+    print("Square(3).area() =", sq.area())             
+    print(f"Circle(2).area() = {ci.area():.2f}")        
 
     drawing = [Square(3), Circle(2)]
-    print(f"total_area([Square(3), Circle(2)]) = {total_area(drawing):.2f}")  # 21.57
-    print("total_area([]) =", total_area([]))           # 0
+    print(f"total_area([Square(3), Circle(2)]) = {total_area(drawing):.2f}")  
+    print("total_area([]) =", total_area([]))          
 
     try:
         Shape(3)

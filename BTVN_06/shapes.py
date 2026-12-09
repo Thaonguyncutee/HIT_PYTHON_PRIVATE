@@ -1,55 +1,47 @@
 from abc import ABC, abstractmethod
 import math
-
 #trừu tượng
 class Shape(ABC):
     def __init__(self, size):
         if size <= 0:
-            raise ValueError("Kich thuoc phai lon hon 0")
+            raise ValueError("Kich thuoc lon hon 0")
         #đóng gói
         self._size = size
+
     @property
     def size(self):
         return self._size
+
     @abstractmethod
     def area(self):
         pass
-
-
-#Kế thừa
+#kế thừa
 class Square(Shape):
     def __init__(self, side):
         super().__init__(side)
+
     def area(self):
-        return self.size * self.size
+        return self._size * self._size
+
 class Circle(Shape):
     def __init__(self, radius):
         super().__init__(radius)
+
     def area(self):
-        return math.pi * (self.size ** 2)
+        return math.pi * self._size ** 2
 #đa hình
 def total_area(shapes):
-    return sum(shape.area() for shape in shapes)
+    total = 0
+    for shape in shapes:
+        total += shape.area()
+    return total
 
-if __name__ == "__main__":
-    sq = Square(3)
-    ci = Circle(2)
 
-    print("Square(3).size =", sq.size)                  # 3
-    print("Square(3).area() =", sq.area())              # 9
-    print(f"Circle(2).area() = {ci.area():.2f}")        # 12.57 (chỉ làm tròn lúc in)
+a = Square(3)
+b = Circle(2)
 
-    drawing = [Square(3), Circle(2)]
-    print(f"total_area([Square(3), Circle(2)]) = {total_area(drawing):.2f}")  # 21.57
-    print("total_area([]) =", total_area([]))           # 0
+print("Dien tich hinh vuong:", a.area())
+print("Dien tich hinh tron:", round(b.area(), 2))
 
-    try:
-        Shape(3)
-    except TypeError as e:
-        print("Shape(3) -> Lỗi TypeError:", e)
-
-    for create_invalid in [lambda: Circle(0), lambda: Square(-1)]:
-        try:
-            create_invalid()
-        except ValueError as e:
-            print("Kích thước <= 0 -> Lỗi ValueError:", e)
+print("Tong dien tich:", round(total_area([a, b]), 2))
+print("Danh sach rong:", total_area([]))

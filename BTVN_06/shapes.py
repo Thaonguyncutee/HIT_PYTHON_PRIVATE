@@ -1,3 +1,4 @@
+
 from abc import ABC, abstractmethod
 import math
 #trừu tượng
